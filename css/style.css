@@ -1,0 +1,9 @@
+.bg-custom-gradient {
+  background: linear-gradient(to bottom right,
+      #f472b6, #34d399, #3b82f6);
+}
+
+/* ANIMATE */
+.animate__animated.animate__fadeIn {
+  --animate-duration: 3s;
+}

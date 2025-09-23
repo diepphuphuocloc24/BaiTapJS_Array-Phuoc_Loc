@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homework JS Array</title>
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- FLOWBITE CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- ANIMATE CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body
+    class="bg-custom-gradient text-black p-6 animate__animated animate__fadeIn"
+  >
+    <div class="w-full mx-auto">
+      <h1
+        class="text-4xl sm:text-5xl font-extrabold text-center text-white drop-shadow-lg"
+      >
+        NHẬP VÀ XỬ LÝ MẢNG
+      </h1>
+
+      <!-- NHẬP SỐ LIỆU -->
+      <div
+        class="mt-6 bg-amber-300 p-4 rounded-xl border shadow animate__animated animate__fadeInLeft"
+      >
+        <h1 class="block text-2xl font-bold text-pink-600 mb-2 tracking-wide">
+          Nhập số nguyên
+        </h1>
+
+        <input
+          id="input_Array"
+          type="text"
+          class="w-full p-3 border rounded-lg mono"
+          placeholder="Hãy nhập số nguyên bao gồm số dương và số âm"
+        />
+
+        <button
+          type="submit"
+          onclick="btn_my_Array(event)"
+          class="cursor-pointer px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-white hover:text-indigo-600 border border-indigo-600 transition duration-400 mt-3"
+        >
+          Thêm vào mảng
+        </button>
+      </div>
+
+      <!-- HIỆN MẢNG -->
+      <div
+        class="mt-6 bg-amber-300 p-4 rounded-xl border shadow animate__animated animate__fadeInRight"
+      >
+        <h1 class="block text-2xl font-bold text-pink-600 mb-2 tracking-wide">
+          Mảng đã tạo
+        </h1>
+        <div
+          id="result_Array"
+          class="h-[50px] p-3 rounded border border-black bg-white text-red-700 font-bold"
+        >
+          Array Number = [<i class="text-blue-500"> Số nhập từ bên trên </i>]
+        </div>
+      </div>
+
+      <!-- NÚT CHỨC NĂNG -->
+      <div
+        class="mt-6 bg-amber-300 p-4 rounded-xl border shadow animate__animated animate__fadeInUp wow"
+        data-wow-duration="2s"
+        data-wow-delay="1s"
+      >
+        <div class="sm:grid-cols-1 gap-3">
+          <div class="w-full grid lg:grid-cols-4 sm:grid-cols-2 gap-3">
+            <button
+              type="submit"
+              onclick="btn_Tong_So_Duong(event)"
+              class="cursor-pointer px-4 max-h-[60px] w-full py-3 rounded-lg bg-[#034AB3] hover:bg-pink-200 text-white hover:text-pink-700 border border-yellow-500 hover:border-pink-500 transition duration-400"
+            >
+              1. Tổng các số dương
+            </button>
+
+            <button
+              type="submit"
+              onclick="btn_Dem_So_Duong(event)"
+              class="cursor-pointer px-4 max-h-[60px] w-full py-3 rounded-lg bg-[#034AB3] hover:bg-pink-200 text-white hover:text-pink-700 border border-yellow-500 hover:border-pink-500 transition duration-400"
+            >
+              2. Đếm số dương
+            </button>
+
+            <button
+              type="submit"
+              onclick="btn_So_Nho_Nhat(event)"
+              class="cursor-pointer px-4 max-h-[60px] w-full py-3 rounded-lg bg-[#034AB3] hover:bg-pink-200 text-white hover:text-pink-700 border border-yellow-500 hover:border-pink-500 transition duration-400"
+            >
+              3. Tìm số nhỏ nhất
+            </button>
+
+            <button
+              type="submit"
+              onclick="btn_So_Duong_Nho_Nhat(event)"
+              class="cursor-pointer px-4 max-h-[60px] w-full py-3 rounded-lg bg-[#034AB3] hover:bg-pink-200 text-white hover:text-pink-700 border border-yellow-500 hover:border-pink-500 transition duration-400"
+            >
+              4. Tìm số dương nhỏ nhất
+            </button>
+          </div>
+
+          <div class="w-full grid grid-cols-2 sm:grid-cols-1 gap-3 mt-3">
+            <button
+              type="submit"
+              onclick="btn_So_Chan_Cuoi_Cung(event)"
+              class="cursor-pointer px-4 max-h-[60px] w-full py-3 rounded-lg bg-[#034AB3] hover:bg-pink-200 text-white hover:text-pink-700 border border-yellow-500 hover:border-pink-500 transition duration-400"
+            >
+              5. Tìm số chẵn cuối cùng
+            </button>
+
+            <div class="flex flex-col sm:flex-row gap-3 w-full">
+              <input
+                id="vi_Tri_1"
+                type="number"
+                placeholder="Vị trí 1"
+                class="flex-1 border rounded-lg text-center px-2 max-h-[60px] w-full"
+              />
+
+              <input
+                id="vi_Tri_2"
+                type="number"
+                placeholder="Vị trí 2"
+                class="flex-1 border rounded-lg text-center px-2 max-h-[60px] w-full"
+              />
+
+              <button
+                type="button"
+                onclick="btn_Doi_Cho(event)"
+                class="flex-1 max-h-[60px] w-full rounded-lg bg-[#034AB3] hover:bg-pink-200 text-white hover:text-pink-700 border border-yellow-500 hover:border-pink-500 transition duration-300"
+              >
+                6. Đổi chỗ trong mảng
+              </button>
+            </div>
+
+            <button
+              type="submit"
+              onclick="btn_Sap_Xep_Tang(event)"
+              class="cursor-pointer px-4 max-h-[60px] w-full py-3 rounded-lg bg-[#034AB3] hover:bg-pink-200 text-white hover:text-pink-700 border border-yellow-500 hover:border-pink-500 transition duration-400"
+            >
+              7. Sắp xếp tăng dần
+            </button>
+
+            <button
+              type="submit"
+              onclick="btn_So_Nguyen_To_first(event)"
+              class="cursor-pointer px-4 max-h-[60px] w-full py-3 rounded-lg bg-[#034AB3] hover:bg-pink-200 text-white hover:text-pink-700 border border-yellow-500 hover:border-pink-500 transition duration-400"
+            >
+              8. Tìm số nguyên tố đầu tiên
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 sm:grid-cols-1 gap-3 mt-3">
+          <div class="grid lg:grid-cols-2 sm:grid-cols-1 gap-3">
+            <input
+              id="input_New_Array"
+              type="text"
+              class="w-full max-h-[60px] border rounded-lg text-center px-4"
+              placeholder="Hãy nhập số thực"
+            />
+
+            <button
+              type="submit"
+              onclick="btn_my_New_Array(event)"
+              class="cursor-pointer px-4 max-h-[60px] w-full py-3 rounded-lg bg-indigo-600 text-white hover:bg-white hover:text-indigo-600 border border-yellow-500 hover:border-pink-500 transition duration-400"
+            >
+              Thêm vào mảng
+            </button>
+          </div>
+
+          <div
+            id="result_New_Array"
+            class="w-full max-h-[60px] px-4 rounded border border-black bg-white text-red-700 font-bold flex items-center"
+          >
+            New Array Number = [ ]
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          onclick="btn_Dem_So_Nguyen(event)"
+          class="mt-3 cursor-pointer px-4 max-h-[60px] w-full py-3 rounded-lg bg-[#034AB3] hover:bg-pink-200 text-white hover:text-pink-700 border border-yellow-500 hover:border-pink-500 transition duration-400"
+        >
+          9. Đếm số nguyên
+        </button>
+
+        <button
+          type="submit"
+          onclick="btn_So_Sanh_Duong_Am(event)"
+          class="mt-3 cursor-pointer px-4 max-h-[60px] w-full py-3 rounded-lg bg-[#034AB3] hover:bg-pink-200 text-white hover:text-pink-700 border border-yellow-500 hover:border-pink-500 transition duration-400"
+        >
+          10. So sánh số dương & số âm
+        </button>
+      </div>
+
+      <!-- KẾT QUẢ -->
+      <div class="mt-6 bg-amber-300 p-4 rounded-xl border shadow">
+        <h1 class="block text-2xl font-bold text-pink-600 mb-2 tracking-wide">
+          Kết quả
+        </h1>
+        <div
+          id="show_Ket_Qua"
+          class="h-[50px] p-3 rounded border bg-white"
+        ></div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <!-- MAIN JS -->
+    <script src="./js/main.js"></script>
+
+    <!-- FLOWBITE JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+
+    <!-- WOW JS -->
+    <script src="./libs/WOW-master/dist/wow.min.js"></script>
+    <script>
+      new WOW().init();
+    </script>
+  </body>
+</html>
